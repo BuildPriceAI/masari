@@ -108,6 +108,8 @@ body.hide-amounts #hideBtn .on{display:none}
 .tx .amt{font-size:15px;font-weight:600;flex:0 0 auto}
 .tx .amt.out{color:var(--text)}
 .tx .amt.in{color:var(--mint)}
+.tx .end{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.tx .bal{font-size:11.5px;color:var(--muted2);letter-spacing:0}
 .daysep{display:flex;justify-content:space-between;padding:14px 14px 8px;font-size:12px;color:var(--muted2);background:var(--card);border-bottom:1px solid var(--line)}
 
 /* empty */
@@ -401,6 +403,7 @@ function viewHome() {
   const todayTx = db.tx.filter(t => t.date === todayISO()).sort((a, b) => b.ts - a.ts);
   const todaySpent = todayTx.filter(t => t.type === 'out').reduce((a, t) => a + t.amount, 0);
   const recent = [...db.tx].sort((a, b) => (a.date === b.date ? b.ts - a.ts : a.date < b.date ? 1 : -1)).slice(0, 24);
+  const runBal = runningMap(state.ym);
 
   const heroBig = hasBase ? money(Math.abs(left)) : money(spent);
   const heroLab = hasBase ? (left >= 0 ? 'فاضل من الشهر' : 'زيادة عن اللي معاك') : 'صرفت الشهر ده';
@@ -426,7 +429,7 @@ function viewHome() {
   if (!todayTx.length) {
     h += `<div class="empty"><b>لسه مفيش حاجة النهاردة</b>اضغط مصروف تحت وسجّل أول واحد في ثانية.</div>`;
   } else {
-    h += `<div class="list">${todayTx.map(txRow).join('')}</div>`;
+    h += `<div class="list">${todayTx.map(t => txRow(t, runBal[t.id])).join('')}</div>`;
   }
   h += `</section>`;
 
@@ -437,17 +440,26 @@ function viewHome() {
       if (g) g.items.push(t); else groups.push({ date: t.date, items: [t] });
     });
     h += `<section class="sec"><div class="sec-h"><h2>آخر الحركات</h2><span class="meta">${db.tx.length} حركة</span></div>
-      <div class="list">${groups.map(g => `<div class="daysep"><span>${dayLabel(g.date)}</span><span class="num">${money(g.items.filter(t => t.type === 'out').reduce((a, t) => a + t.amount, 0))}</span></div>${g.items.map(txRow).join('')}`).join('')}</div></section>`;
+      <div class="list">${groups.map(g => `<div class="daysep"><span>${dayLabel(g.date)}</span><span class="num">${money(g.items.filter(t => t.type === 'out').reduce((a, t) => a + t.amount, 0))}</span></div>${g.items.map(t => txRow(t, runBal[t.id])).join('')}`).join('')}</div></section>`;
   }
   return h;
 }
 
-function txRow(t) {
+function runningMap(ym) {
+  const base = Number(db.plan) || 0;
+  const rows = db.tx.filter(t => String(t.date).slice(0, 7) === ym)
+    .sort((a, b) => (a.date === b.date ? a.ts - b.ts : (a.date < b.date ? -1 : 1)));
+  let bal = base; const m = {};
+  rows.forEach(t => { bal += (t.type === 'in' ? t.amount : -t.amount); m[t.id] = bal; });
+  return m;
+}
+function txRow(t, bal) {
   const c = catById(t.cat);
+  const b = (bal == null) ? '' : `<small class="bal num">${money(bal)}</small>`;
   return `<button class="tx" data-edit="${t.id}">
     <span class="ic" style="background:${c.color}1f">${svg(c.icon, c.color)}</span>
     <span class="m"><b>${esc(c.name)}</b><span>${esc(t.note || (t.type === 'in' ? 'دخل' : 'مصروف'))}</span></span>
-    <span class="amt num ${t.type}">${t.type === 'in' ? '+' : '−'}${fmtNum(t.amount)}</span>
+    <span class="end"><span class="amt num ${t.type}">${t.type === 'in' ? '+' : '−'}${fmtNum(t.amount)}</span>${b}</span>
   </button>`;
 }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
