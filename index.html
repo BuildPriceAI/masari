@@ -272,6 +272,7 @@ const IC = {
 const TAB_IC = {
   home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',
   stats:'M5 20v-6M11 20V6M17 20v-9M3 20h18',
+  debts:'M7 9h11l-3.2-3.2M17 15H6l3.2 3.2',
   settings:'M4 7h16M4 12h16M4 17h16'
 };
 
@@ -302,6 +303,7 @@ var LANG = 'ar';
 try { LANG = localStorage.getItem('masareef.lang') || 'ar'; } catch (e) {}
 var EN = {"البيانات متخزنة على الموبايل ده بس، جوه المتصفح. لو مسحت بيانات المتصفح أو غيّرت الموبايل، بتروح. عشان كده نزّل نسخة كل فترة.": "Your data lives on this phone only, inside the browser. Clear the browser data or change phones and it is gone, so download a backup now and then.", "حدّد دخل الشهر من الإعدادات، وأنا أحسبلك فاضل كام كل يوم.": "Set the month income in settings and I will work out what is left each day.", "بيمشي على إعداد الجهاز، وبيتغير لوحده لو الجهاز اتغيّر.": "Follows the device setting, and changes on its own when the device does.", "ده الرقم اللي بيتخصم منه اللي بتصرفه، وعليه بيتحسب فاضل الشهر في الرئيسية.": "Spending is taken from this figure, and what is left this month is measured against it.", "هيفتح بعدها زي أي تطبيق، من غير شريط المتصفح.": "It then opens like an app, with no browser bar.", "سجّل مصروف أو دخل، والتحليل هيظهر هنا لوحده.": "Log an expense or income and the breakdown appears here on its own.", "مصاريفك كلها في مكان واحد، وكل جنيه محسوب.": "All your spending in one place, every pound accounted for.", "اضغط مصروف تحت وسجّل أول واحد في ثانية.": "Tap Expense below and log the first one in a second.", "فيها حركات مسجلة، مش هينفع تتمسح": "has entries logged, so it cannot be deleted", "العملة اللي بتظهر جنب الأرقام": "The currency shown next to amounts", "الرقم اللي بتبدأ منه الشهر": "Opening figure for the month", "إضافة إلى الشاشة الرئيسية": "Add to home screen", "مش قادر أحفظ على الجهاز": "Cannot save on this device", "ثبّت التطبيق على الشاشة": "Install the app", "متأكد؟ ده هيمسح كل حاجة": "Sure? This wipes everything", "لسه مفيش حاجة النهاردة": "Nothing logged today yet", "نزّل نسخة من الداتا": "Download a copy of the data", "الغامق هو الأساسي.": "Dark is the default.", "مفيش داتا للشهر ده": "No data for this month", "زيادة عن اللي معاك": "Over what you have", "كاتجوريز المصاريف": "Spending categories", "النسخة الاحتياطية": "Backup", "اكتب المبلغ الأول": "Enter the amount first", "رجّع نسخة من ملف": "Restore from a file", "مقارنة باللي فات": "Compared with last month", "الشهر اللي فات": "Previous month", "الشهر اللي جاي": "Next month", "امسح كل الداتا": "Clear all data", "دخل أو ميزانية": "income or budget", "فلوسك راحت فين": "Where your money went", "الملف مش مفهوم": "That file is not readable", "إخفاء المبالغ": "Hide amounts", "إظهار المبالغ": "Show amounts", "كاتجوري جديدة": "New category", "اختار كاتجوري": "Pick a category", "مسحنا كل حاجة": "Everything cleared", "مصدر دخل جديد": "New income source", "اسم الكاتجوري": "Category name", "فاضل من الشهر": "Left this month", "صرفت الشهر ده": "Spent this month", "احفظ التعديل": "Save changes", "فلوس جت منين": "Where your money came from", "في الرئيسية.": "on Home.", "نزلت النسخة": "Backup downloaded", "متوسط اليوم": "Daily average", "رجعت الداتا": "Data restored", "مصادر الدخل": "Income sources", "زي الموبايل": "System", "امسح الحركة": "Delete entry", "آخر الحركات": "Recent", "أكبر مصروف": "Biggest expense", "اليوم بيوم": "Day by day", "على الشاشة": "On the home screen", "دخل الشهر": "Month income", "الإعدادات": "Settings", "الميزانية": "Budget", "النهاردة": "Today", "بيع حاجة": "Sold something", "أكل وشرب": "Food & drink", "الأربعاء": "Wed", "الرئيسية": "Home", "دخل تاني": "Other income", "الثلاثاء": "Tue", "من الأهل": "From family", "القائمة": "menu", "من كروم": "In Chrome", "اختياري": "optional", "الاثنين": "Mon", "كاتجوري": "Category", "مواصلات": "Transport", "التحليل": "Stats", "نوفمبر": "November", "خروجات": "Going out", "الجمعة": "Fri", "أكتوبر": "October", "اتمسحت": "Deleted", "امبارح": "Yesterday", "فبراير": "February", "متأكد؟": "Sure?", "سبتمبر": "September", "فواتير": "Bills", "ديسمبر": "December", "شغل حر": "Freelance", "العملة": "Currency", "الخميس": "Thu", "ملاحظة": "Note", "اتحفظ": "Saved", "الأحد": "Sun", "أغسطس": "August", "هدايا": "Gifts", "السبت": "Sat", "يناير": "January", "اتثبت": "Added", "الشكل": "Appearance", "مصاري": "Masari", "تراجع": "Undo", "تعديل": "Edit", "يونيو": "June", "ملابس": "Clothes", "أبريل": "April", "يوليو": "July", "تعليم": "Education", "محذوف": "Deleted", "تانية": "Other", "مصروف": "Expense", "ضفنا": "Added", "مايو": "May", "مرتب": "Salary", "مثال": "e.g.", "سجّل": "Log", "فاتح": "Light", "صرفت": "Spent", "حركة": "entries", "فاضل": "Left", "قهوة": "Coffee", "غامق": "Dark", "مارس": "March", "ج.م": "EGP", "د.ك": "KWD", "د.إ": "AED", "دخل": "Income", "حفظ": "Save", "بيت": "Home", "ر.س": "SAR", "صحة": "Health", "ضيف": "Add", "صرف": "Spend", "مسح": "Delete", "اللغة": "Language",
   "العربي هو الأساسي. الإنجليزي بيحوّل كل حاجة لإنجليزي وبيقلب الشاشة من الشمال لليمين.": "Arabic is the default. English switches every screen to English and flips the layout left to right.", "العربية": "Arabic"};
+Object.assign(EN, {"حركة واحدة":"1 entry","الديون":"Debts","ليه عندي":"Owed to me","عليا":"I owe","الناس":"People","مفيش ديون مسجّلة":"No debts recorded yet","＋ شخص جديد":"＋ New person","اسم الشخص":"Person name","＋ حركة":"＋ Entry","امسح الشخص":"Delete person","الحركات":"Entries","مفيش حركات لسه":"No entries yet","أنا ديت":"I lent","أنا خدت":"I borrowed","متأكد إنك عايز تمسح":"Sure you want to delete"});
 var EN_KEYS = Object.keys(EN).sort(function (a, b) { return b.length - a.length; });
 function trText(v) {
   if (!v || LANG !== 'en') return v;
@@ -411,6 +413,7 @@ function save() {
   catch (e) { toast('مش قادر أحفظ على الجهاز'); }
 }
 db = load();
+loadDebts();
 
 /* ---------- derived ---------- */
 const catById = id => db.cats.find(c => c.id === id) || { name: 'محذوف', icon: 'dots', color: '#5C666D' };
@@ -438,7 +441,72 @@ function toast(msg, undo) {
 
 /* ---------- state ---------- */
 const state = { view: 'home', ym: ymNow(), sheet: null };
-function go(view) { state.view = view; render(); window.scrollTo({ top: 0 }); }
+function go(view) { if (view === 'debts') state.debtPerson = null; state.view = view; render(); window.scrollTo({ top: 0 }); }
+
+/* ---------- debts (own storage key, never touches month totals) ---------- */
+const LS_DEBTS = 'masareef.debts.v1';
+let dbt = { v: 1, people: [] };
+function loadDebts() {
+  try { const r = localStorage.getItem(LS_DEBTS); if (r) { const o = JSON.parse(r); if (o && Array.isArray(o.people)) dbt = o; } } catch (e) {}
+}
+function saveDebts() { try { localStorage.setItem(LS_DEBTS, JSON.stringify(dbt)); } catch (e) {} }
+function ncount(n) { return n === 1 ? 'حركة واحدة' : n + ' حركة'; }
+function dbal(p) { let b = 0; (p.entries || []).forEach(e => { b += e.dir === 'give' ? Number(e.amount) || 0 : -(Number(e.amount) || 0); }); return b; }
+function dperson(id) { return dbt.people.find(p => p.id === id); }
+function money(n) { return fmtNum(Math.abs(n)) + ' ' + CUR; }
+
+function viewDebts() {
+  if (state.debtPerson) return viewPerson(state.debtPerson);
+  const mine = dbt.people.reduce((a, p) => { const b = dbal(p); return a + (b > 0 ? b : 0); }, 0);
+  const theirs = dbt.people.reduce((a, p) => { const b = dbal(p); return a + (b < 0 ? -b : 0); }, 0);
+  const list = dbt.people.slice().sort((a, b) => Math.abs(dbal(b)) - Math.abs(dbal(a)));
+  return `
+  <div class="card" style="margin-top:4px">
+    <div class="lab">ليه عندي</div>
+    <div style="font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--mint)">${money(mine)}</div>
+    <div class="lab" style="margin-top:14px">عليا</div>
+    <div style="font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--coral)">${money(theirs)}</div>
+  </div>
+  <div class="lab" style="margin:18px 4px 8px">الناس</div>
+  ${list.length ? list.map(p => {
+    const b = dbal(p);
+    return `<div class="drow" data-person="${p.id}" style="display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:13px 14px;margin-bottom:8px">
+      <span class="ic" style="width:34px;height:34px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-weight:700">${esc(p.name.slice(0, 1))}</span>
+      <div style="flex:1;min-width:0"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" data-keep>${esc(p.name)}</div>
+        <div class="lab" style="margin-top:2px">${ncount((p.entries || []).length)}</div></div>
+      <div style="font-weight:700;color:${b > 0 ? 'var(--mint)' : b < 0 ? 'var(--coral)' : 'var(--dim)'}">${b === 0 ? money(0) : (b > 0 ? '+ ' : '− ') + money(b)}</div>
+    </div>`;
+  }).join('') : `<div class="card" style="text-align:center;color:var(--dim);padding:26px 16px">مفيش ديون مسجّلة</div>`}
+  <div id="newPersonBox"></div>
+  <button class="btn" id="newPersonBtn" style="margin-top:6px">＋ شخص جديد</button>`;
+}
+
+function viewPerson(id) {
+  const p = dperson(id);
+  if (!p) { state.debtPerson = null; return viewDebts(); }
+  const rows = (p.entries || []).slice().sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : (a.ts || 0) - (b.ts || 0)));
+  let run = 0;
+  const withRun = rows.map(e => { run += e.dir === 'give' ? Number(e.amount) || 0 : -(Number(e.amount) || 0); return { e, run }; }).reverse();
+  const b = dbal(p);
+  return `
+  <div style="display:flex;align-items:center;gap:10px;margin:6px 2px 14px">
+    <button id="backBtn" style="background:var(--card);border:0;color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:17px">‹</button>
+    <div style="font-weight:700;font-size:17px" data-keep>${esc(p.name)}</div>
+  </div>
+  <div class="card">
+    <div class="lab">${b >= 0 ? 'ليه عندي' : 'عليا'}</div>
+    <div style="font-size:32px;font-weight:800;letter-spacing:-.02em;color:${b > 0 ? 'var(--mint)' : b < 0 ? 'var(--coral)' : 'var(--dim)'}">${money(b)}</div>
+  </div>
+  <div class="lab" style="margin:18px 4px 8px">الحركات</div>
+  ${withRun.length ? withRun.map(({ e, run: r }) => `<div class="dentry" data-entry="${e.id}" style="display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:8px">
+      <div style="flex:1;min-width:0"><div style="font-weight:600">${e.dir === 'give' ? 'أنا ديت' : 'أنا خدت'}</div>
+        <div class="lab" style="margin-top:2px">${dayLabel(e.date)}${e.note ? ' · ' + esc(e.note) : ''}</div></div>
+      <div style="text-align:end"><div style="font-weight:700;color:${e.dir === 'give' ? 'var(--mint)' : 'var(--coral)'}">${e.dir === 'give' ? '+' : '−'} ${money(e.amount)}</div>
+        <div class="lab" style="margin-top:2px">${r === 0 ? money(0) : (r > 0 ? '+ ' : '− ') + money(r)}</div></div>
+    </div>`).join('') : `<div class="card" style="text-align:center;color:var(--dim);padding:22px 16px">مفيش حركات لسه</div>`}
+  <button class="btn" id="addEntryBtn" style="margin-top:6px">＋ حركة</button>
+  <button class="btn danger" id="delPersonBtn" style="margin-top:8px">امسح الشخص</button>`;
+}
 
 /* ---------- home ---------- */
 function viewHome() {
@@ -488,7 +556,7 @@ function viewHome() {
       const g = groups.find(x => x.date === t.date);
       if (g) g.items.push(t); else groups.push({ date: t.date, items: [t] });
     });
-    h += `<section class="sec"><div class="sec-h"><h2>آخر الحركات</h2><span class="meta">${db.tx.length} حركة</span></div>
+    h += `<section class="sec"><div class="sec-h"><h2>آخر الحركات</h2><span class="meta">${ncount(db.tx.length)}</span></div>
       <div class="list">${groups.map(g => `<div class="daysep"><span>${dayLabel(g.date)}</span><span class="num">${money(g.items.filter(t => t.type === 'out').reduce((a, t) => a + t.amount, 0))}</span></div>${g.items.map(t => txRow(t, runBal[t.id])).join('')}`).join('')}</div></section>`;
   }
   return h;
@@ -657,6 +725,52 @@ function viewSettings() {
 /* ---------- sheet ---------- */
 var __rs = renderSheet;
 renderSheet = function () { __rs.apply(null, arguments); translateAll(); };
+function openDebt(personId, entryId) {
+  const p = dperson(personId); if (!p) return;
+  const e = entryId ? (p.entries || []).find(x => x.id === entryId) : null;
+  state.sheet = { kind: 'debt', personId, entryId: entryId || null, dir: e ? e.dir : 'give' };
+  renderSheet();
+  $('#sheet').classList.add('on');
+  if (!(history.state && history.state.sheet)) history.pushState({ sheet: 1 }, '');
+}
+function renderDebtSheet() {
+  const s = state.sheet;
+  const p = dperson(s.personId);
+  if (!p) { closeSheet(); return; }
+  const e = s.entryId ? (p.entries || []).find(x => x.id === s.entryId) : null;
+  $('#sheetBody').innerHTML = `
+    <div class="grab"></div>
+    <div style="font-weight:700;margin:2px 2px 12px" data-keep>${esc(p.name)}</div>
+    <div class="seg" id="dSeg">
+      <button data-d="give" class="${s.dir === 'give' ? 'on' : ''}">أنا ديت</button>
+      <button data-d="take" class="${s.dir === 'take' ? 'on' : ''}">أنا خدت</button>
+    </div>
+    <div class="amt"><input id="damt" inputmode="decimal" autocomplete="off" placeholder="0" value="${e ? e.amount : ''}"><span class="cur">${CUR}</span></div>
+    <div class="fields">
+      <input id="dnote" placeholder="ملاحظة (اختياري)" value="${esc(e ? (e.note || '') : '')}">
+      <input id="ddate" type="date" value="${e ? e.date : todayISO()}">
+    </div>
+    <button class="btn" id="dsave" disabled>${e ? 'احفظ التعديل' : 'سجّل'}</button>
+    ${e ? `<button class="btn danger" id="ddel" style="margin-top:8px">امسح الحركة</button>` : ''}`;
+  const amt = $('#damt'), saveBtn = $('#dsave');
+  const refresh = () => { saveBtn.disabled = !(parseAmount(amt.value) > 0); };
+  amt.addEventListener('input', refresh);
+  amt.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); doSave(); } });
+  refresh();
+  $$('#dSeg [data-d]').forEach(b => b.onclick = () => { s.dir = b.dataset.d; $$('#dSeg [data-d]').forEach(x => x.classList.toggle('on', x === b)); });
+  const doSave = () => {
+    const amount = parseAmount(amt.value); if (!(amount > 0)) return;
+    const note = $('#dnote').value.trim(), date = $('#ddate').value || todayISO();
+    if (e) { e.amount = amount; e.dir = s.dir; e.note = note; e.date = date; }
+    else { p.entries = p.entries || []; p.entries.push({ id: uid(), amount, dir: s.dir, note, date, ts: Date.now() }); }
+    saveDebts(); closeSheet(); render(); toast(e ? 'اتحفظ' : 'اتسجّل');
+  };
+  saveBtn.onclick = doSave;
+  const ddel = $('#ddel');
+  if (ddel) ddel.onclick = () => { p.entries = (p.entries || []).filter(x => x.id !== e.id); saveDebts(); closeSheet(); render(); toast('اتمسح'); };
+  if (!e) setTimeout(() => { const a = $('#damt'); if (a) a.focus(); }, 160);
+}
+
 function openAdd(type = 'out', tx = null) {
   state.sheet = { type, txId: tx ? tx.id : null, catId: tx ? tx.cat : null };
   renderSheet();
@@ -671,6 +785,7 @@ function closeSheet() {
 function renderSheet() {
   const s = state.sheet;
   if (!s) return;
+  if (s.kind === 'debt') return renderDebtSheet();
   const t = s.txId ? db.tx.find(x => x.id === s.txId) : null;
   const cats = db.cats.filter(c => c.type === s.type);
   $('#sheetBody').innerHTML = `
@@ -767,12 +882,13 @@ function bindSheet() {
 const TABS = [
   { id: 'home', t: 'الرئيسية' },
   { id: 'stats', t: 'التحليل' },
+  { id: 'debts', t: 'الديون' },
   { id: 'settings', t: 'الإعدادات' }
 ];
 
 function render() {
   const v = state.view;
-  $('#view').innerHTML = v === 'home' ? viewHome() : v === 'stats' ? viewStats() : viewSettings();
+  $('#view').innerHTML = v === 'home' ? viewHome() : v === 'stats' ? viewStats() : v === 'debts' ? viewDebts() : viewSettings();
   $('#mLabel').textContent = monthLabel(state.ym);
   $('#appName').textContent = APP_NAME;
   $('#tabs').innerHTML = TABS.map(t => `<button data-tab="${t.id}" class="${v === t.id ? 'on' : ''}">
@@ -822,6 +938,34 @@ function bindView() {
     if (b.dataset.arm !== '1') { b.dataset.arm = '1'; b.textContent = 'متأكد؟'; setTimeout(() => { if (b.isConnected) { b.dataset.arm = ''; b.textContent = 'مسح'; } }, 2600); return; }
     db.cats = db.cats.filter(c => c.id !== id); save(); render(); toast('اتمسحت');
   });
+
+  const npBtn = $('#newPersonBtn');
+  if (npBtn) npBtn.onclick = () => {
+    const box = $('#newPersonBox');
+    box.innerHTML = `<div class="card" style="display:flex;gap:8px;margin-bottom:8px;align-items:center">
+      <input id="npName" placeholder="اسم الشخص" style="flex:1;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none">
+      <button class="btn" id="npOk" style="width:auto;margin:0;padding:11px 18px">ضيف</button></div>`;
+    const inp = $('#npName'); inp.focus();
+    const commit = () => {
+      const v = inp.value.trim(); if (!v) { inp.focus(); return; }
+      const np = { id: uid(), name: v, entries: [] };
+      dbt.people.push(np); saveDebts(); state.debtPerson = np.id; render(); toast('ضفنا ' + v);
+    };
+    $('#npOk').onclick = commit;
+    inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); commit(); } });
+  };
+  $$('#view [data-person]').forEach(b => b.onclick = () => { state.debtPerson = b.dataset.person; render(); window.scrollTo({ top: 0 }); });
+  const bk = $('#backBtn');
+  if (bk) bk.onclick = () => { state.debtPerson = null; render(); };
+  const ae = $('#addEntryBtn');
+  if (ae) ae.onclick = () => openDebt(state.debtPerson);
+  $$('#view [data-entry]').forEach(b => b.onclick = () => openDebt(state.debtPerson, b.dataset.entry));
+  const dpb = $('#delPersonBtn');
+  if (dpb) dpb.onclick = () => {
+    const p = dperson(state.debtPerson); if (!p) return;
+    if (dpb.dataset.arm !== '1') { dpb.dataset.arm = '1'; dpb.textContent = 'متأكد؟'; setTimeout(() => { if (dpb.isConnected) { dpb.dataset.arm = ''; dpb.textContent = 'امسح الشخص'; } }, 2600); return; }
+    dbt.people = dbt.people.filter(x => x.id !== p.id); saveDebts(); state.debtPerson = null; render(); toast('اتمسح');
+  };
 
   const ex = $('#exportBtn');
   if (ex) ex.onclick = () => {
