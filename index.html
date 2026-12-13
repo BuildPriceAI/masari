@@ -413,7 +413,6 @@ function save() {
   catch (e) { toast('مش قادر أحفظ على الجهاز'); }
 }
 db = load();
-loadDebts();
 
 /* ---------- derived ---------- */
 const catById = id => db.cats.find(c => c.id === id) || { name: 'محذوف', icon: 'dots', color: '#5C666D' };
@@ -1030,6 +1029,7 @@ document.addEventListener('click', function (e) {
   document.documentElement.dir = LANG === 'en' ? 'ltr' : 'rtl';
   render();
 });
+loadDebts();
 render();
 applyTheme();
 translateAll();
