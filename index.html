@@ -7,8 +7,8 @@
 <meta name="description" content="مصاريفك كلها في مكان واحد، وكل جنيه محسوب.">
 <meta name="theme-color" content="#0B0E10">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="19-icon-180.png">
-<link rel="icon" href="16-icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -165,9 +165,32 @@ input{font-family:inherit;font-size:inherit;color:inherit}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .toast button{color:var(--mint);margin-inline-start:10px;font-weight:600}
 @media (min-width:520px){ .hero .big{font-size:46px} }
+
+/* opening: the mark comes alive, the sand segment runs the ring like a bus on its route */
+#splash{position:fixed;inset:0;z-index:9999;background:#0B0E10;display:grid;place-items:center;
+  transition:opacity .45s ease, visibility .45s ease}
+#splash.out{opacity:0;visibility:hidden}
+#splash svg{width:132px;height:132px;overflow:visible}
+#splash .base{opacity:.14}
+#splash .seg{stroke-linecap:butt}
+#splash #runner{transform-origin:100px 100px;animation:runSeg 1.55s cubic-bezier(.45,.05,.25,1) forwards}
+#splash #mark{transform-origin:100px 100px;animation:settle 1.9s ease forwards}
+@keyframes runSeg{0%{transform:rotate(-140deg);opacity:0}12%{opacity:1}100%{transform:rotate(210deg);opacity:1}}
+@keyframes settle{0%{transform:scale(.9)}70%{transform:scale(1.02)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){#splash #runner,#splash #mark{animation:none}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true">
+  <svg viewBox="0 0 200 200">
+    <g id="mark" fill="none" stroke-width="17">
+      <circle class="base" cx="100" cy="100" r="74" stroke="#48DD9E"/>
+      <circle class="seg" cx="100" cy="100" r="74" stroke="#48DD9E" stroke-dasharray="132 333" transform="rotate(96 100 100)"/>
+      <circle class="seg" cx="100" cy="100" r="74" stroke="#9BE8C8" stroke-dasharray="86 379" transform="rotate(232 100 100)"/>
+      <g id="runner"><circle class="seg" cx="100" cy="100" r="74" stroke="#E9D1A5" stroke-dasharray="76 389" transform="rotate(322 100 100)"/></g>
+    </g>
+  </svg>
+</div>
 <div class="wrap">
   <div class="top">
     <div class="brand"><span class="dot"></span><b id="appName">مصاري</b></div>
@@ -717,6 +740,17 @@ render();
 
 
 
+</script>
+<script>
+(function(){
+  var el=document.getElementById('splash');
+  if(!el) return;
+  var done=false;
+  function go(){ if(done) return; done=true; el.classList.add('out'); setTimeout(function(){ el.remove(); },500); }
+  setTimeout(go, 2000);
+  window.addEventListener('pointerdown', go, {once:true, passive:true});
+  window.addEventListener('keydown', go, {once:true});
+})();
 </script>
 </body>
 </html>
