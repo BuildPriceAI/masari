@@ -80,14 +80,17 @@ body.hide-amounts #hideBtn .on{display:none}
 .hero .hint{font-size:12.5px;color:var(--muted2);margin-top:10px}
 
 /* quick add */
-.quick{display:flex;align-items:center;gap:10px;margin:14px 0 6px}
-.quick .go{flex:1;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--rs);padding:13px 14px;color:var(--muted)}
-.quick .go span{font-size:14.5px}
-.quick .plus{width:50px;height:50px;border-radius:16px;background:var(--mint);color:var(--on-mint);display:grid;place-items:center;font-size:26px;font-weight:600;flex:0 0 auto;box-shadow:0 6px 18px rgba(72,221,158,.18)}
-.quick .plus:active{transform:scale(.97)}
+.logbar{position:fixed;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));z-index:25;padding:0 16px;pointer-events:none}
+.logbar .row{max-width:520px;margin:0 auto;display:flex;gap:10px;pointer-events:auto}
+.logbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:16px 12px;border-radius:17px;font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+.logbtn .k{font-size:19px;line-height:1;font-weight:600}
+.logbtn.out{background:var(--mint);color:var(--on-mint);box-shadow:0 10px 24px rgba(72,221,158,.22)}
+.logbtn.in{background:var(--card);border:1px solid var(--line);color:var(--text);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.logbtn:active{transform:scale(.985)}
 
 /* sections */
 .sec{margin-top:22px}
+.logspacer{height:78px}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 10px}
 .sec-h h2{font-size:14px;font-weight:600;margin:0;color:var(--text)}
 .sec-h .meta{font-size:12.5px;color:var(--muted2)}
@@ -413,14 +416,15 @@ function viewHome() {
     </div>
     ${hasBase ? `<div class="track ${pct > 85 ? 'warn' : ''}"><i style="width:${pct}%"></i></div>` : `<p class="hint">حدّد دخل الشهر من الإعدادات، وأنا أحسبلك فاضل كام كل يوم.</p>`}
   </section>
-  <div class="quick">
-    <button class="go" data-add="out"><span>صرفت إيه النهاردة؟</span></button>
-    <button class="plus" data-add="out" aria-label="سجّل">+</button>
-  </div>`;
+  <div class="logspacer"></div>
+  <div class="logbar"><div class="row">
+    <button class="logbtn out" data-add="out"><span class="k">−</span> مصروف</button>
+    <button class="logbtn in" data-add="in"><span class="k">+</span> دخل</button>
+  </div></div>`;
 
   h += `<section class="sec"><div class="sec-h"><h2>النهاردة</h2><span class="meta num">${todayTx.length ? money(todaySpent) : ''}</span></div>`;
   if (!todayTx.length) {
-    h += `<div class="empty"><b>لسه مفيش حاجة النهاردة</b>اضغط + وسجّل أول مصروف في ثانية.</div>`;
+    h += `<div class="empty"><b>لسه مفيش حاجة النهاردة</b>اضغط مصروف تحت وسجّل أول واحد في ثانية.</div>`;
   } else {
     h += `<div class="list">${todayTx.map(txRow).join('')}</div>`;
   }
