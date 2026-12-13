@@ -1,5 +1,6 @@
 /* مصاري — offline app shell */
-const CACHE = 'masari-v1';
+const BUILD = 'v24-2026-12-13';
+const CACHE = 'masari-' + BUILD;
 const SHELL = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
@@ -22,12 +23,13 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  if (req.mode === 'navigate') {
+  // pages and the manifest always come from the network first, so a deploy lands on the next open
+  if (req.mode === 'navigate' || url.pathname.endsWith('/manifest.webmanifest')) {
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then((res) => {
           const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put('./index.html', copy));
+          caches.open(CACHE).then((c) => c.put(req.mode === 'navigate' ? './index.html' : req, copy));
           return res;
         })
         .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
