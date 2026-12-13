@@ -403,7 +403,7 @@ function viewHome() {
   const todayTx = db.tx.filter(t => t.date === todayISO()).sort((a, b) => b.ts - a.ts);
   const todaySpent = todayTx.filter(t => t.type === 'out').reduce((a, t) => a + t.amount, 0);
   const recent = [...db.tx].sort((a, b) => (a.date === b.date ? b.ts - a.ts : a.date < b.date ? 1 : -1)).slice(0, 24);
-  const runBal = runningMap(state.ym);
+  const runBal = (plan > 0 || income > 0) ? runningMap(state.ym) : {};
 
   const heroBig = hasBase ? money(Math.abs(left)) : money(spent);
   const heroLab = hasBase ? (left >= 0 ? 'فاضل من الشهر' : 'زيادة عن اللي معاك') : 'صرفت الشهر ده';
