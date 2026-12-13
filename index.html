@@ -301,11 +301,11 @@ function dayLabel(iso) {
 
 var LANG = 'ar';
 try { LANG = localStorage.getItem('masareef.lang') || 'ar'; } catch (e) {}
-var BUILD = 'v28-2026-12-13';
+var BUILD = 'v29-2026-12-13';
 document.documentElement.setAttribute('data-build', BUILD);
 var EN = {"البيانات متخزنة على الموبايل ده بس، جوه المتصفح. لو مسحت بيانات المتصفح أو غيّرت الموبايل، بتروح. عشان كده نزّل نسخة كل فترة.": "Your data lives on this phone only, inside the browser. Clear the browser data or change phones and it is gone, so download a backup now and then.", "حدّد دخل الشهر من الإعدادات، وأنا أحسبلك فاضل كام كل يوم.": "Set the month income in settings and I will work out what is left each day.", "بيمشي على إعداد الجهاز، وبيتغير لوحده لو الجهاز اتغيّر.": "Follows the device setting, and changes on its own when the device does.", "ده الرقم اللي بيتخصم منه اللي بتصرفه، وعليه بيتحسب فاضل الشهر في الرئيسية.": "Spending is taken from this figure, and what is left this month is measured against it.", "هيفتح بعدها زي أي تطبيق، من غير شريط المتصفح.": "It then opens like an app, with no browser bar.", "سجّل مصروف أو دخل، والتحليل هيظهر هنا لوحده.": "Log an expense or income and the breakdown appears here on its own.", "مصاريفك كلها في مكان واحد، وكل جنيه محسوب.": "All your spending in one place, every pound accounted for.", "اضغط مصروف تحت وسجّل أول واحد في ثانية.": "Tap Expense below and log the first one in a second.", "فيها حركات مسجلة، مش هينفع تتمسح": "has entries logged, so it cannot be deleted", "العملة اللي بتظهر جنب الأرقام": "The currency shown next to amounts", "الرقم اللي بتبدأ منه الشهر": "Opening figure for the month", "إضافة إلى الشاشة الرئيسية": "Add to home screen", "مش قادر أحفظ على الجهاز": "Cannot save on this device", "ثبّت التطبيق على الشاشة": "Install the app", "متأكد؟ ده هيمسح كل حاجة": "Sure? This wipes everything", "لسه مفيش حاجة النهاردة": "Nothing logged today yet", "نزّل نسخة من الداتا": "Download a copy of the data", "الغامق هو الأساسي.": "Dark is the default.", "مفيش داتا للشهر ده": "No data for this month", "زيادة عن اللي معاك": "Over what you have", "كاتجوريز المصاريف": "Spending categories", "النسخة الاحتياطية": "Backup", "اكتب المبلغ الأول": "Enter the amount first", "رجّع نسخة من ملف": "Restore from a file", "مقارنة باللي فات": "Compared with last month", "الشهر اللي فات": "Previous month", "الشهر اللي جاي": "Next month", "امسح كل الداتا": "Clear all data", "دخل أو ميزانية": "income or budget", "فلوسك راحت فين": "Where your money went", "الملف مش مفهوم": "That file is not readable", "إخفاء المبالغ": "Hide amounts", "إظهار المبالغ": "Show amounts", "كاتجوري جديدة": "New category", "اختار كاتجوري": "Pick a category", "مسحنا كل حاجة": "Everything cleared", "مصدر دخل جديد": "New income source", "اسم الكاتجوري": "Category name", "فاضل من الشهر": "Left this month", "صرفت الشهر ده": "Spent this month", "احفظ التعديل": "Save changes", "فلوس جت منين": "Where your money came from", "في الرئيسية.": "on Home.", "نزلت النسخة": "Backup downloaded", "متوسط اليوم": "Daily average", "رجعت الداتا": "Data restored", "مصادر الدخل": "Income sources", "زي الموبايل": "System", "امسح الحركة": "Delete entry", "آخر الحركات": "Recent", "أكبر مصروف": "Biggest expense", "اليوم بيوم": "Day by day", "على الشاشة": "On the home screen", "دخل الشهر": "Month income", "الإعدادات": "Settings", "الميزانية": "Budget", "النهاردة": "Today", "بيع حاجة": "Sold something", "أكل وشرب": "Food & drink", "الأربعاء": "Wed", "الرئيسية": "Home", "دخل تاني": "Other income", "الثلاثاء": "Tue", "من الأهل": "From family", "القائمة": "menu", "من كروم": "In Chrome", "اختياري": "optional", "الاثنين": "Mon", "كاتجوري": "Category", "مواصلات": "Transport", "التحليل": "Stats", "نوفمبر": "November", "خروجات": "Going out", "الجمعة": "Fri", "أكتوبر": "October", "اتمسحت": "Deleted", "امبارح": "Yesterday", "فبراير": "February", "متأكد؟": "Sure?", "سبتمبر": "September", "فواتير": "Bills", "ديسمبر": "December", "شغل حر": "Freelance", "العملة": "Currency", "الخميس": "Thu", "ملاحظة": "Note", "اتحفظ": "Saved", "الأحد": "Sun", "أغسطس": "August", "هدايا": "Gifts", "السبت": "Sat", "يناير": "January", "اتثبت": "Added", "الشكل": "Appearance", "مصاري": "Masari", "تراجع": "Undo", "تعديل": "Edit", "يونيو": "June", "ملابس": "Clothes", "أبريل": "April", "يوليو": "July", "تعليم": "Education", "محذوف": "Deleted", "تانية": "Other", "مصروف": "Expense", "ضفنا": "Added", "مايو": "May", "مرتب": "Salary", "مثال": "e.g.", "سجّل": "Log", "فاتح": "Light", "صرفت": "Spent", "حركة": "entries", "فاضل": "Left", "قهوة": "Coffee", "غامق": "Dark", "مارس": "March", "ج.م": "EGP", "د.ك": "KWD", "د.إ": "AED", "دخل": "Income", "حفظ": "Save", "بيت": "Home", "ر.س": "SAR", "صحة": "Health", "ضيف": "Add", "صرف": "Spend", "مسح": "Delete", "اللغة": "Language",
   "العربي هو الأساسي. الإنجليزي بيحوّل كل حاجة لإنجليزي وبيقلب الشاشة من الشمال لليمين.": "Arabic is the default. English switches every screen to English and flips the layout left to right.", "العربية": "Arabic"};
-Object.assign(EN, {"حركة واحدة":"1 entry","حركات":"entries","تقرير الشهر":"Month report","نزّل الشهر CSV":"Download this month as CSV","تقرير الشهر PDF":"Month report as PDF","شارك على واتساب":"Share on WhatsApp","الشهور":"Months","كرّر الحركة":"Duplicate","التطبيق متثبت وبيعمل لوحده، من غير شريط المتصفح.":"Installed, and it opens on its own with no browser bar.","من كروم على أندرويد: القائمة (⋮) ← \"ثبّت التطبيق\" أو \"إضافة إلى الشاشة الرئيسية\".":"On Android in Chrome: the menu (⋮) → \"Install app\" or \"Add to Home screen\".","من كروم أو إيدج على الكمبيوتر: اضغط أيقونة التثبيت في شريط العنوان، أو القائمة (⋮) ← \"تثبيت مصاري\".":"On a computer in Chrome or Edge: press the install icon in the address bar, or the menu (⋮) → \"Install Masari\".","من سفاري: زر المشاركة ← \"إضافة إلى الشاشة الرئيسية\".":"In Safari: the share button → \"Add to Home Screen\".","من قائمة المتصفح: \"تثبيت التطبيق\" أو \"إضافة إلى الشاشة الرئيسية\".":"From the browser menu: \"Install app\" or \"Add to Home screen\".","هيفتح بعدها زي أي تطبيق، من غير شريط المتصفح، ويفتح كمان من غير نت.":"It then opens like an app, with no browser bar, and it opens with no internet too.","أعطيت له":"I gave them","أخذت منه":"I took from them","ليّا عنده":"They owe me","له عندي":"I owe them","أعطيت له":"I gave them","أخذت منه":"I took from them","ليه عندي":"They owe me","عليا":"I owe them","أنا ديت":"I gave them","أنا خدت":"I took from them","الديون":"Debts","ليه عندي":"Owed to me","عليا":"I owe","الناس":"People","مفيش ديون مسجّلة":"No debts recorded yet","＋ شخص جديد":"＋ New person","اسم الشخص":"Person name","＋ حركة":"＋ Entry","امسح الشخص":"Delete person","الحركات":"Entries","مفيش حركات لسه":"No entries yet","أنا ديت":"I lent","أنا خدت":"I borrowed","متأكد إنك عايز تمسح":"Sure you want to delete","ليّا":"They owe me","عليّا":"I owe them"});
+Object.assign(EN, {"حركة واحدة":"1 entry","حركات":"entries","تقرير الشهر":"Month report","نزّل الشهر CSV":"Download this month as CSV","تقرير الشهر PDF":"Month report as PDF","شارك على واتساب":"Share on WhatsApp","الشهور":"Months","كرّر الحركة":"Duplicate","التطبيق متثبت وبيعمل لوحده، من غير شريط المتصفح.":"Installed, and it opens on its own with no browser bar.","من كروم على أندرويد: القائمة (⋮) ← \"ثبّت التطبيق\" أو \"إضافة إلى الشاشة الرئيسية\".":"On Android in Chrome: the menu (⋮) → \"Install app\" or \"Add to Home screen\".","من كروم أو إيدج على الكمبيوتر: اضغط أيقونة التثبيت في شريط العنوان، أو القائمة (⋮) ← \"تثبيت مصاري\".":"On a computer in Chrome or Edge: press the install icon in the address bar, or the menu (⋮) → \"Install Masari\".","من سفاري: زر المشاركة ← \"إضافة إلى الشاشة الرئيسية\".":"In Safari: the share button → \"Add to Home Screen\".","من قائمة المتصفح: \"تثبيت التطبيق\" أو \"إضافة إلى الشاشة الرئيسية\".":"From the browser menu: \"Install app\" or \"Add to Home screen\".","هيفتح بعدها زي أي تطبيق، من غير شريط المتصفح، ويفتح كمان من غير نت.":"It then opens like an app, with no browser bar, and it opens with no internet too.","أعطيت له":"I gave them","أخذت منه":"I took from them","ليّا عنده":"They owe me","له عندي":"I owe them","أعطيت له":"I gave them","أخذت منه":"I took from them","ليه عندي":"They owe me","عليا":"I owe them","أنا ديت":"I gave them","أنا خدت":"I took from them","الديون":"Debts","ليه عندي":"Owed to me","عليا":"I owe","الناس":"People","مفيش ديون مسجّلة":"No debts recorded yet","＋ شخص جديد":"＋ New person","اسم الشخص":"Person name","＋ حركة":"＋ Entry","امسح الشخص":"Delete person","الحركات":"Entries","مفيش حركات لسه":"No entries yet","أنا ديت":"I lent","أنا خدت":"I borrowed","متأكد إنك عايز تمسح":"Sure you want to delete","ليّا":"They owe me","عليّا":"I owe them","التنبيه اليومي":"Daily reminder","شغّل التنبيه":"Turn on the reminder","التنبيه شغال":"Reminder is on","التنبيه اتوقف":"Reminder off","الساعة":"Time","اتحفظ":"Saved","الإشعارات مقفولة، افتحها من إعدادات المتصفح":"Notifications are blocked, turn them on in the browser settings","بيوصلك تنبيه على الموبايل الساعة اللي تختارها لو لسه مسجلتش حاجة النهاردة. بيشتغل والتطبيق مفتوح، وبيوصلك أول ما تفتحه لو كان فات وقته.":"You get a phone notification at the time you pick if nothing is logged that day. It fires while the app is open, and arrives as soon as you open it if the time already passed."});
 var EN_KEYS = Object.keys(EN).sort(function (a, b) { return b.length - a.length; });
 function trText(v) {
   if (!v || LANG !== 'en') return v;
@@ -682,7 +682,29 @@ function viewStats() {
 }
 
 /* ---------- settings ---------- */
+/* ---------- daily reminder ---------- */
+var RKEY = 'masareef.reminder.v1';
+function loadReminder() {
+  try { var r = JSON.parse(localStorage.getItem(RKEY) || '{}'); return { on: !!r.on, time: r.time || '21:00', last: r.last || '' }; }
+  catch (e) { return { on: false, time: '21:00', last: '' }; }
+}
+function saveReminder(r) { try { localStorage.setItem(RKEY, JSON.stringify(r)); } catch (e) {} }
+function reminderTick() {
+  var r = loadReminder(); if (!r.on) return;
+  var now = new Date();
+  var hm = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
+  var today = todayISO();
+  if (r.last === today) return;
+  if (hm < r.time) return;
+  var logged = (db.tx || []).some(function (t) { return t.date === today; });
+  if (logged) { r.last = today; saveReminder(r); return; }
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  try { new Notification('مصاري', { body: LANG === 'en' ? 'Nothing logged today yet' : 'لسه مسجلتش حاجة النهاردة' }); } catch (e) {}
+  r.last = today; saveReminder(r);
+}
+
 function viewSettings() {
+  const rem = loadReminder();
   const plan = Number(db.plan) || 0;
   const outs = db.cats.filter(c => c.type === 'out');
   const ins = db.cats.filter(c => c.type === 'in');
@@ -732,6 +754,15 @@ function viewSettings() {
   <section class="sec"><div class="sec-h"><h2>مصادر الدخل</h2><span class="meta">${ins.length}</span></div>
     <div class="card" style="padding:4px 14px">${ins.map(catRow).join('')}</div>
     <div class="newcat"><input id="newIn" placeholder="مصدر دخل جديد"><button data-addcat="in">ضيف</button></div>
+  </section>
+
+  <section class="sec"><div class="sec-h"><h2>التنبيه اليومي</h2></div>
+    <button class="btn ${rem.on ? '' : 'ghost'}" id="remToggle">${rem.on ? 'التنبيه شغال' : 'شغّل التنبيه'}</button>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:8px">
+      <span class="lab" style="margin:0">الساعة</span>
+      <input type="time" id="remTime" value="${rem.time}" style="flex:1;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--text);outline:none;font:inherit">
+    </div>
+    <p class="note">بيوصلك تنبيه على الموبايل الساعة اللي تختارها لو لسه مسجلتش حاجة النهاردة. بيشتغل والتطبيق مفتوح، وبيوصلك أول ما تفتحه لو كان فات وقته.</p>
   </section>
 
   <section class="sec"><div class="sec-h"><h2>تقرير الشهر</h2><span class="meta">${monthLabel(state.ym)}</span></div>
@@ -1110,6 +1141,23 @@ function bindView() {
     dbt.people = dbt.people.filter(x => x.id !== p.id); saveDebts(); state.debtPerson = null; render(); toast('اتمسح');
   };
 
+  const remBtn = $('#remToggle');
+  if (remBtn) remBtn.onclick = () => {
+    const r = loadReminder();
+    if (r.on) { r.on = false; saveReminder(r); toast('التنبيه اتوقف'); render(); return; }
+    const ask = ('Notification' in window)
+      ? (Notification.permission === 'granted' ? Promise.resolve('granted') : Notification.requestPermission())
+      : Promise.resolve('denied');
+    ask.then(p => {
+      if (p !== 'granted') { toast('الإشعارات مقفولة، افتحها من إعدادات المتصفح'); return; }
+      r.on = true; saveReminder(r); toast('التنبيه اشتغل'); render();
+    }).catch(() => {});
+  };
+  const remTimeEl = $('#remTime');
+  if (remTimeEl) remTimeEl.onchange = () => {
+    const r = loadReminder(); r.time = remTimeEl.value || '21:00'; saveReminder(r); toast('اتحفظ');
+  };
+
   const csvBtn = $('#csvBtn');
   if (csvBtn) csvBtn.onclick = () => {
     const ym = state.ym;
@@ -1192,6 +1240,9 @@ $('#sheet').addEventListener('click', e => { if (e.target.dataset.close !== unde
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.sheet) closeSheet(); });
 window.addEventListener('popstate', () => { if (state.sheet) closeSheet(); });
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__deferredPrompt = e; if (state.view === 'settings') render(); });
+
+setInterval(reminderTick, 60 * 1000);
+setTimeout(reminderTick, 4000);
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   var hadController = !!navigator.serviceWorker.controller;
