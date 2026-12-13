@@ -490,7 +490,7 @@ function viewPerson(id) {
   const b = dbal(p);
   return `
   <div style="display:flex;align-items:center;gap:10px;margin:6px 2px 14px">
-    <button id="backBtn" style="background:var(--card);border:0;color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:17px">‹</button>
+    <button id="backBtn" style="background:var(--card);border:0;color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:17px">${LANG === 'en' ? '‹' : '›'}</button>
     <div style="font-weight:700;font-size:17px" data-keep>${esc(p.name)}</div>
   </div>
   <div class="card">
