@@ -91,6 +91,9 @@ body.hide-amounts #hideBtn .on{display:none}
 /* sections */
 .sec{margin-top:22px}
 .logspacer{height:78px}
+html[dir="ltr"] .tx{text-align:left}
+html[dir="ltr"] .lg .p,html[dir="ltr"] .lg .v{text-align:right}
+html[dir="ltr"] .fld label{text-align:left}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 10px}
 .sec-h h2{font-size:14px;font-weight:600;margin:0;color:var(--text)}
 .sec-h .meta{font-size:12.5px;color:var(--muted2)}
@@ -294,6 +297,41 @@ function dayLabel(iso) {
   if (iso === `${y.getFullYear()}-${pad(y.getMonth() + 1)}-${pad(y.getDate())}`) return 'امبارح';
   return `${AR_DAYS[d.getDay()]} ${d.getDate()} ${AR_MONTHS[d.getMonth()]}`;
 }
+
+var LANG = 'ar';
+try { LANG = localStorage.getItem('masareef.lang') || 'ar'; } catch (e) {}
+var EN = {"البيانات متخزنة على الموبايل ده بس، جوه المتصفح. لو مسحت بيانات المتصفح أو غيّرت الموبايل، بتروح. عشان كده نزّل نسخة كل فترة.": "Your data lives on this phone only, inside the browser. Clear the browser data or change phones and it is gone, so download a backup now and then.", "حدّد دخل الشهر من الإعدادات، وأنا أحسبلك فاضل كام كل يوم.": "Set the month income in settings and I will work out what is left each day.", "بيمشي على إعداد الجهاز، وبيتغير لوحده لو الجهاز اتغيّر.": "Follows the device setting, and changes on its own when the device does.", "ده الرقم اللي بيتخصم منه اللي بتصرفه، وعليه بيتحسب فاضل الشهر في الرئيسية.": "Spending is taken from this figure, and what is left this month is measured against it.", "هيفتح بعدها زي أي تطبيق، من غير شريط المتصفح.": "It then opens like an app, with no browser bar.", "سجّل مصروف أو دخل، والتحليل هيظهر هنا لوحده.": "Log an expense or income and the breakdown appears here on its own.", "مصاريفك كلها في مكان واحد، وكل جنيه محسوب.": "All your spending in one place, every pound accounted for.", "اضغط مصروف تحت وسجّل أول واحد في ثانية.": "Tap Expense below and log the first one in a second.", "فيها حركات مسجلة، مش هينفع تتمسح": "has entries logged, so it cannot be deleted", "العملة اللي بتظهر جنب الأرقام": "The currency shown next to amounts", "الرقم اللي بتبدأ منه الشهر": "Opening figure for the month", "إضافة إلى الشاشة الرئيسية": "Add to home screen", "مش قادر أحفظ على الجهاز": "Cannot save on this device", "ثبّت التطبيق على الشاشة": "Install the app", "متأكد؟ ده هيمسح كل حاجة": "Sure? This wipes everything", "لسه مفيش حاجة النهاردة": "Nothing logged today yet", "نزّل نسخة من الداتا": "Download a copy of the data", "الغامق هو الأساسي.": "Dark is the default.", "مفيش داتا للشهر ده": "No data for this month", "زيادة عن اللي معاك": "Over what you have", "كاتجوريز المصاريف": "Spending categories", "النسخة الاحتياطية": "Backup", "اكتب المبلغ الأول": "Enter the amount first", "رجّع نسخة من ملف": "Restore from a file", "مقارنة باللي فات": "Compared with last month", "الشهر اللي فات": "Previous month", "الشهر اللي جاي": "Next month", "امسح كل الداتا": "Clear all data", "دخل أو ميزانية": "income or budget", "فلوسك راحت فين": "Where your money went", "الملف مش مفهوم": "That file is not readable", "إخفاء المبالغ": "Hide amounts", "إظهار المبالغ": "Show amounts", "كاتجوري جديدة": "New category", "اختار كاتجوري": "Pick a category", "مسحنا كل حاجة": "Everything cleared", "مصدر دخل جديد": "New income source", "اسم الكاتجوري": "Category name", "فاضل من الشهر": "Left this month", "صرفت الشهر ده": "Spent this month", "احفظ التعديل": "Save changes", "فلوس جت منين": "Where your money came from", "في الرئيسية.": "on Home.", "نزلت النسخة": "Backup downloaded", "متوسط اليوم": "Daily average", "رجعت الداتا": "Data restored", "مصادر الدخل": "Income sources", "زي الموبايل": "System", "امسح الحركة": "Delete entry", "آخر الحركات": "Recent", "أكبر مصروف": "Biggest expense", "اليوم بيوم": "Day by day", "على الشاشة": "On the home screen", "دخل الشهر": "Month income", "الإعدادات": "Settings", "الميزانية": "Budget", "النهاردة": "Today", "بيع حاجة": "Sold something", "أكل وشرب": "Food & drink", "الأربعاء": "Wed", "الرئيسية": "Home", "دخل تاني": "Other income", "الثلاثاء": "Tue", "من الأهل": "From family", "القائمة": "menu", "من كروم": "In Chrome", "اختياري": "optional", "الاثنين": "Mon", "كاتجوري": "Category", "مواصلات": "Transport", "التحليل": "Stats", "نوفمبر": "November", "خروجات": "Going out", "الجمعة": "Fri", "أكتوبر": "October", "اتمسحت": "Deleted", "امبارح": "Yesterday", "فبراير": "February", "متأكد؟": "Sure?", "سبتمبر": "September", "فواتير": "Bills", "ديسمبر": "December", "شغل حر": "Freelance", "العملة": "Currency", "الخميس": "Thu", "ملاحظة": "Note", "اتحفظ": "Saved", "الأحد": "Sun", "أغسطس": "August", "هدايا": "Gifts", "السبت": "Sat", "يناير": "January", "اتثبت": "Added", "الشكل": "Appearance", "مصاري": "Masari", "تراجع": "Undo", "تعديل": "Edit", "يونيو": "June", "ملابس": "Clothes", "أبريل": "April", "يوليو": "July", "تعليم": "Education", "محذوف": "Deleted", "تانية": "Other", "مصروف": "Expense", "ضفنا": "Added", "مايو": "May", "مرتب": "Salary", "مثال": "e.g.", "سجّل": "Log", "فاتح": "Light", "صرفت": "Spent", "حركة": "entries", "فاضل": "Left", "قهوة": "Coffee", "غامق": "Dark", "مارس": "March", "ج.م": "EGP", "د.ك": "KWD", "د.إ": "AED", "دخل": "Income", "حفظ": "Save", "بيت": "Home", "ر.س": "SAR", "صحة": "Health", "ضيف": "Add", "صرف": "Spend", "مسح": "Delete", "اللغة": "Language", "العربية": "Arabic"};
+var EN_KEYS = Object.keys(EN).sort(function (a, b) { return b.length - a.length; });
+function trText(v) {
+  if (!v || LANG !== 'en') return v;
+  var out = v;
+  for (var i = 0; i < EN_KEYS.length; i++) { var k = EN_KEYS[i]; if (out.indexOf(k) !== -1) out = out.split(k).join(EN[k]); }
+  return out;
+}
+function translateAll() {
+  document.documentElement.lang = LANG === 'en' ? 'en' : 'ar';
+  document.documentElement.dir = LANG === 'en' ? 'ltr' : 'rtl';
+  if (LANG !== 'en') return;
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+  var nodes = [], n;
+  while ((n = walker.nextNode())) nodes.push(n);
+  nodes.forEach(function (node) {
+    var v = node.nodeValue;
+    if (!v || !/[\u0600-\u06FF]/.test(v)) return;
+    var out = trText(v);
+    if (out !== v) node.nodeValue = out;
+  });
+  var els = document.querySelectorAll('[placeholder],[aria-label],[title]');
+  for (var i = 0; i < els.length; i++) {
+    ['placeholder', 'aria-label', 'title'].forEach(function (a) {
+      var v = els[i].getAttribute(a);
+      if (!v) return;
+      var out = trText(v);
+      if (out !== v) els[i].setAttribute(a, out);
+    });
+  }
+}
+
 var HIDDEN = false;
 try { HIDDEN = localStorage.getItem('masareef.hide') === '1'; } catch (e) {}
 function paintEye() {
@@ -382,6 +420,7 @@ function toast(msg, undo) {
   const el = $('#toast');
   el.innerHTML = msg + (undo ? ' <button id="undoBtn">تراجع</button>' : '');
   el.classList.add('on');
+  translateAll();
   if (undo) $('#undoBtn').onclick = () => { undo(); el.classList.remove('on'); };
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('on'), undo ? 4200 : 2200);
@@ -551,6 +590,14 @@ function viewSettings() {
     </div>`;
 
   return `
+  <section class="sec"><div class="sec-h"><h2>اللغة</h2></div>
+    <div class="seg theme">
+      <button data-lang-set="ar" class="${LANG === 'ar' ? 'on' : ''}">العربية</button>
+      <button data-lang-set="en" class="${LANG === 'en' ? 'on' : ''}">English</button>
+    </div>
+    <p class="note">العربي هو الأساسي. الإنجليزي بيحوّل كل حاجة لإنجليزي وبيقلب الشاشة من الشمال لليمين.</p>
+  </section>
+
   <section class="sec"><div class="sec-h"><h2>الشكل</h2></div>
     <div class="seg theme">
       <button data-theme-set="dark" class="${TH === 'dark' ? 'on' : ''}">غامق</button>
@@ -570,7 +617,7 @@ function viewSettings() {
     <div class="fld"><label>الرقم اللي بتبدأ منه الشهر (دخل أو ميزانية)</label>
       <input id="planIn" inputmode="decimal" value="${plan || ''}" placeholder="مثال: 12000">
     </div>
-    <p class="note">ده الرقم اللي بيتخصم منه اللي بتصرفه، وعليه بيتحسب "فاضل من الشهر" في الرئيسية.</p>
+    <p class="note">ده الرقم اللي بيتخصم منه اللي بتصرفه، وعليه بيتحسب فاضل الشهر في الرئيسية.</p>
   </section>
 
   <section class="sec"><div class="sec-h"><h2>كاتجوريز المصاريف</h2><span class="meta">${outs.length}</span></div>
@@ -598,6 +645,8 @@ function viewSettings() {
 }
 
 /* ---------- sheet ---------- */
+var __rs = renderSheet;
+renderSheet = function () { __rs.apply(null, arguments); translateAll(); };
 function openAdd(type = 'out', tx = null) {
   state.sheet = { type, txId: tx ? tx.id : null, catId: tx ? tx.cat : null };
   renderSheet();
@@ -816,8 +865,20 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.shee
 window.addEventListener('popstate', () => { if (state.sheet) closeSheet(); });
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__deferredPrompt = e; if (state.view === 'settings') render(); });
 
+var __render = render;
+render = function () { __render.apply(null, arguments); translateAll(); };
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-lang-set]');
+  if (!b) return;
+  LANG = b.getAttribute('data-lang-set');
+  try { localStorage.setItem('masareef.lang', LANG); } catch (err) {}
+  document.documentElement.lang = LANG === 'en' ? 'en' : 'ar';
+  document.documentElement.dir = LANG === 'en' ? 'ltr' : 'rtl';
+  render();
+});
 render();
 applyTheme();
+translateAll();
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-theme-set]');
   if (!b) return;
