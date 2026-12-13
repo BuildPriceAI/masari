@@ -1,5 +1,5 @@
 /* مصاري — offline app shell */
-const BUILD = 'v34-2026-12-13';
+const BUILD = 'v35-2026-12-13';
 const CACHE = 'masari-' + BUILD;
 const SHELL = ['./', './index.html', './manifest.webmanifest'];
 
