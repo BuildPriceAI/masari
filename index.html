@@ -563,7 +563,7 @@ function viewHome() {
       const g = groups.find(x => x.date === t.date);
       if (g) g.items.push(t); else groups.push({ date: t.date, items: [t] });
     });
-    h += `<section class="sec"><div class="sec-h"><h2>آخر الحركات</h2><span class="meta">${ncount(db.tx.length)}</span></div>
+    h += `<section class="sec"><div class="sec-h"><h2>آخر الحركات</h2><span class="meta">${ncount(recent.length)}</span></div>
       <div class="list">${groups.map(g => `<div class="daysep"><span>${dayLabel(g.date)}</span><span class="num">${money(g.items.filter(t => t.type === 'out').reduce((a, t) => a + t.amount, 0))}</span></div>${g.items.map(t => txRow(t, runBal[t.id])).join('')}`).join('')}</div></section>`;
   }
   return h;
